@@ -10,7 +10,10 @@ OPENAI_KEY = os.getenv("OPENAI_KEY")
 
 bot = Bot(token=TG_TOKEN)
 dp = Dispatcher()
-client = OpenAI(api_key=OPENAI_KEY)
+client = OpenAI(
+    api_key=OPENAI_KEY,
+    base_url="https://openrouter.ai/api/v1"
+)
 
 SYSTEM_PROMPT = "Ты дружелюбный, умный ассистент. Отвечай кратко и по делу, без воды."
 
@@ -18,7 +21,7 @@ SYSTEM_PROMPT = "Ты дружелюбный, умный ассистент. О�
 async def handle_message(message: types.Message):
     try:
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="deepseek/deepseek-chat-v3-0324",
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": message.text}
